@@ -1,6 +1,8 @@
 import logging
 import colorlog
 
+from pathlib import Path
+
 def setup_logger(name, log_file, level=logging.INFO):
     """Cria logger colorido que também grava em arquivo."""
     logger = logging.getLogger(name)
@@ -35,7 +37,8 @@ def setup_logger(name, log_file, level=logging.INFO):
     console_handler.setFormatter(color_formatter)
 
     # --- FORMATADOR PADRÃO PARA O ARQUIVO ---
-    log_file_path = paths.logs_folder  / log_file
+    log_file_path = Path(".").resolve()
+    log_file_path = log_file_path  / log_file
     file_handler = logging.FileHandler(log_file_path)
     file_formatter = logging.Formatter(
         "%(asctime)s [%(levelname)s] [%(name)s] %(message)s"
