@@ -1,0 +1,19 @@
+[build-system]
+requires = [
+    "setuptools>=68.0", 
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-cut"
+version = "0.1.0"
+description = "App to cut openings and endings from anime episodes"
+authors = [{ name = "Julio C. Oliveira", email = "julio3.oliveir@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "colorlog>=6.10.1"
+]
+
+[tool.setuptools]
+packages = ["batch-cut"]
