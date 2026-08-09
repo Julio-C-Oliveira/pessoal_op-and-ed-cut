@@ -6,7 +6,7 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "batch-cut"
+name = "batch_cut"
 version = "0.1.0"
 description = "App to cut openings and endings from anime episodes"
 authors = [{ name = "Julio C. Oliveira", email = "julio3.oliveir@gmail.com" }]
@@ -16,4 +16,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["batch-cut"]
+packages = ["batch_cut"]

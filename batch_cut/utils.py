@@ -3,6 +3,10 @@ import colorlog
 
 from pathlib import Path
 
+# Funções relacionadas ao log.
+
+logger = logging.getLogger("Batch Cut")
+
 def setup_logger(name, log_file, level=logging.INFO):
     """Cria logger colorido que também grava em arquivo."""
     logger = logging.getLogger(name)
@@ -50,3 +54,24 @@ def setup_logger(name, log_file, level=logging.INFO):
     logger.addHandler(file_handler)
 
     return logger
+
+
+
+# Funções relacionadas à pegar os arquivos base.
+
+def get_base_files():
+    base_files_folder_path = Path("./base_files")
+    logger.debug(f"Camiho base: {base_files_folder_path}")
+
+    file_extesion = [".mkv", ".mp4"]
+    logger.debug(f"Buscando arquivos com as extensões: {file_extesion}")
+
+    files = [
+        file for file in base_files_folder_path.glob("*") if file.suffix.lower() in file_extesion
+    ]
+
+    logger.debug(f"Arquivos encontrados:")
+    for file in files:
+        logger.debug(file.name)
+
+    return files
