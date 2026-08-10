@@ -12,7 +12,9 @@ description = "App to cut openings and endings from anime episodes"
 authors = [{ name = "Julio C. Oliveira", email = "julio3.oliveir@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = [
-    "colorlog>=6.10.1"
+    "colorlog>=6.10.1",
+    "jikanpy-v4>=1.0.2",
+    "requests>=2.34.2"
 ]
 
 [tool.setuptools]
